@@ -1,0 +1,31 @@
+name: Docs & Schema Check
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "backend/app/**"
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "backend/app/**"
+
+jobs:
+  verify-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify foundational docs exist
+        run: |
+          for file in docs/01-PRD.md docs/02-ARCHITECTURE.md docs/03-API-CONTRACT.md; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty: $file"
+              exit 1
+            fi
+          done
+      - name: Reminder summary
+        run: |
+          echo "### Docs & Schema Check" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Foundational docs present and non-empty." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Confirm schema or endpoint edits match `docs/03-API-CONTRACT.md`." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,5 @@
+# Default owners assigned automatically to Pull Requests
+/docs/            @ismailaib
+/backend/         @ismailaib
+/frontend/        @ismailaib
+/.github/         @ismailaib
