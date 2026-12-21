@@ -15,7 +15,7 @@ jobs:
   verify-docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify foundational docs exist
         run: |
           for file in docs/01-PRD.md docs/02-ARCHITECTURE.md docs/03-API-CONTRACT.md; do
